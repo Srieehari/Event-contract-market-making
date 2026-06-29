@@ -1,0 +1,77 @@
+symbol: BTC
+bar_frequency: 5min
+contract_duration: 1h
+timezone: UTC
+
+paths:
+  raw_ohlcv: data/raw/btc_5m.csv
+  synthetic_ohlcv: data/synthetic/btc_5m.parquet
+  processed_ohlcv: data/processed/btc_5m_clean.parquet
+  contracts: data/processed/btc_hourly_contracts.parquet
+  features: data/processed/btc_contract_features.parquet
+  monte_carlo: data/processed/btc_contract_mc.parquet
+  model: reports/backtests/ml_correction_model.joblib
+  predictions: data/processed/btc_contract_predictions.parquet
+  backtest: reports/backtests/backtest_trades.parquet
+  metrics: reports/backtests/metrics.csv
+
+synthetic:
+  start: "2024-01-01"
+  periods: 12000
+  start_price: 42000
+  annual_volatility: 0.65
+  drift: 0.04
+  seed: 42
+
+contracts:
+  strike_offsets: [0.0, -0.0025, 0.0025, -0.005, 0.005, -0.01, 0.01]
+  min_history_bars: 288
+
+features:
+  realized_vol_windows: [6, 12, 48, 288]
+  zscore_window: 48
+
+monte_carlo:
+  n_paths: 10000
+  volatility_window_bars: 288
+  method: gbm
+  seed: 123
+
+model:
+  validation_fraction: 0.20
+  test_fraction: 0.20
+  random_state: 7
+  n_estimators: 250
+  max_depth: 3
+  learning_rate: 0.04
+
+quoting:
+  baseline_spread: 0.06
+  min_spread: 0.03
+  max_spread: 0.22
+  order_size: 10
+  quote_min: 0.01
+  quote_max: 0.99
+  min_edge: 0.01
+  inventory_skew: 0.002
+  confidence_size_multiplier: 1.8
+  uncertainty_cutoff: 0.18
+  adverse_move_threshold: 0.012
+  stop_quote_minutes_to_expiry: 5
+
+risk:
+  max_long_contracts: 150
+  max_short_contracts: 150
+  max_notional_exposure: 10000
+  max_loss_per_day: 1000
+  extreme_volatility: 0.95
+
+fees:
+  fee_per_contract: 0.01
+
+fills:
+  mode: neutral
+  conservative_probability: 0.20
+  neutral_probability: 0.35
+  optimistic_probability: 0.55
+  slippage: 0.005
