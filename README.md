@@ -91,14 +91,6 @@ Figures are saved to `reports/figures/`:
 - Distribution of contract PnL
 - Fair-value bucket outcomes
 
-## Example Results Table
-
-Actual values depend on the input data and config:
-
-| strategy | total_pnl | win_rate | fill_rate | average_quoted_spread | calibration_improvement_pct |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| baseline_mc | generated | generated | generated | generated | generated |
-| ml_dynamic | generated | generated | generated | generated | generated |
 
 ## Tests
 
